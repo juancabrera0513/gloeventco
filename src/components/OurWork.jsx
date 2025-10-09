@@ -1,17 +1,21 @@
 // src/components/OurWork.jsx
+import { Link } from 'react-router-dom'
 import NeonHeading from './NeonHeading'
 
 export default function OurWork({
   items = [],
-  kicker = 'OUR WORK',
+  kicker,
   title = 'Brand Activations & Event Highlights',
   ctaHref = '/portfolio',
   ctaLabel = 'View all →',
 }) {
+  const isInternal = (href = '') => href.startsWith('/')
+
   return (
     <section className="border-b border-white/5" aria-labelledby="our-work-heading">
       <div className="max-w-7xl mx-auto px-4 py-20">
         <NeonHeading kicker={kicker} title={title} />
+
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map(({ src, alt, title, blurb, href }, i) => {
             const key = `${src}-${i}`
@@ -30,14 +34,15 @@ export default function OurWork({
                 </div>
               </div>
             )
+
+            if (!href) return <div key={key}>{Card}</div>
+
             return (
               <div key={key}>
-                {href ? (
-                  <a href={href} className="contents">
-                    {Card}
-                  </a>
+                {isInternal(href) ? (
+                  <Link to={href} className="contents">{Card}</Link>
                 ) : (
-                  Card
+                  <a href={href} className="contents" target="_blank" rel="noreferrer">{Card}</a>
                 )}
               </div>
             )
@@ -46,12 +51,23 @@ export default function OurWork({
 
         {ctaHref && (
           <div className="text-center mt-10">
-            <a
-              href={ctaHref}
-              className="underline underline-offset-4 text-gray-300 hover:text-white glo-hover px-2 py-1 rounded"
-            >
-              {ctaLabel}
-            </a>
+            {ctaHref.startsWith('/') ? (
+              <Link
+                to={ctaHref}
+                className="underline underline-offset-4 text-gray-300 hover:text-white glo-hover px-2 py-1 rounded"
+              >
+                {ctaLabel}
+              </Link>
+            ) : (
+              <a
+                href={ctaHref}
+                className="underline underline-offset-4 text-gray-300 hover:text-white glo-hover px-2 py-1 rounded"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {ctaLabel}
+              </a>
+            )}
           </div>
         )}
       </div>

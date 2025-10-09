@@ -10,7 +10,7 @@ export default function Portfolio() {
       <meta name="description" content="Backdrop gallery & event highlights for Silent Disco and Photo Booth." />
 
       <NeonHeading
-        kicker="PORTFOLIO"
+        kicker=""
         title="Backdrop Gallery & Event Highlights"
         subtitle="Swap these placeholders with real events."
       />

@@ -2,7 +2,7 @@
 export const LOGO_TEXT = 'GLO EVENT CO'
 export const PHONE = '314-282-7888'
 export const EMAIL = 'info@gloeventco.com'
-export const ADDRESS_HTML = '11155 South Towne Sq. Suite C<br/>St. Louis, MO 63123'
+export const ADDRESS_HTML = '11123 South Towne Sq. Suite B<br/>St. Louis, MO 63123'
 
 export const BOOK_BASE = 'https://glo-event-co.checkcherry.com'
 export const BOOK_SELFIE = `${BOOK_BASE}/reservation/event_type?package_group_id=13666`

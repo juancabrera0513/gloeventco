@@ -127,7 +127,7 @@ export default function FAQ() {
       <title>{pageTitle}</title>
       <meta name="description" content={pageDesc} />
 
-      <NeonHeading kicker="FAQ" title="Frequently Asked Questions" />
+      <NeonHeading kicker="" title="Frequently Asked Questions" />
       <p className="mt-3 text-gray-400">
         Frequently asked questions about our Silent Disco and party packages from{' '}
         <span className="text-white">Glo Event Co</span>.

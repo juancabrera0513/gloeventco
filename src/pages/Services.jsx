@@ -12,7 +12,7 @@ export default function Services() {
       />
 
       <NeonHeading
-        kicker="SERVICES"
+        kicker=""
         title="Silent Disco & Modern Photo Booths"
         subtitle="Clean setups, friendly staff, fast booking."
       />

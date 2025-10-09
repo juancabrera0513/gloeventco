@@ -7,7 +7,7 @@ export default function Contact() {
       <title>Contact | Glo Event Co</title>
       <meta name="description" content="Reach out for availability and quotes. St. Louis & surrounding areas." />
 
-      <NeonHeading kicker="CONTACT" title="You + Us = Awesome" subtitle="Reach out for availability and quotes." />
+      <NeonHeading kicker="" title="You + Us = Awesome" subtitle="Reach out for availability and quotes." />
       <div className="grid md:grid-cols-2 gap-8 mt-10">
         <div className="glass rounded-2xl p-6">
           <h3 className="font-display text-xl neon-text-cyan">Contact Info</h3>
@@ -38,7 +38,6 @@ export default function Contact() {
           <button className="rounded-xl px-4 py-2 bg-gradient-to-br from-[var(--color-neon-cyan)] to-[var(--color-neon-mint)] text-black font-semibold shadow-[var(--shadow-glow)]">
             Send
           </button>
-          <p className="text-xs text-gray-500">Hook up EmailJS, Formspree, or your backend here.</p>
         </form>
       </div>
     </div>

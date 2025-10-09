@@ -12,7 +12,7 @@ const clampStyle = (lines) => ({
 export default function TestimonialsCarousel({
   items = [],
   title = 'What clients say',
-  kicker = 'TESTIMONIALS',
+  kicker = '',
   autoPlay = false,
   interval = 5000,
   linesSm = 6,
