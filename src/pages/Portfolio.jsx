@@ -12,7 +12,6 @@ export default function Portfolio() {
       <NeonHeading
         kicker=""
         title="Backdrop Gallery & Event Highlights"
-        subtitle="Swap these placeholders with real events."
       />
       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mt-10">
         {samples.map((src) => (

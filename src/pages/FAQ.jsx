@@ -79,6 +79,16 @@ Staffing levels depend on event size.`,
   },
 ]
 
+// util: divide en párrafos por líneas en blanco
+const renderAnswer = (text) =>
+  text
+    .split(/\n\s*\n/) // párrafos por double newline
+    .map((p, i) => (
+      <p key={i} className="text-gray-300 text-justify leading-relaxed">
+        {p}
+      </p>
+    ))
+
 const slug = (s) =>
   s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-')
 
@@ -128,7 +138,7 @@ export default function FAQ() {
       <meta name="description" content={pageDesc} />
 
       <NeonHeading kicker="" title="Frequently Asked Questions" />
-      <p className="mt-3 text-gray-400">
+      <p className="mt-3 text-gray-400 text-center">
         Frequently asked questions about our Silent Disco and party packages from{' '}
         <span className="text-white">Glo Event Co</span>.
       </p>
@@ -151,8 +161,8 @@ export default function FAQ() {
                   </span>
                 </summary>
 
-                <dd className="px-5 pb-5 pt-1 text-gray-300 whitespace-pre-line">
-                  {f.a}
+                <dd className="px-5 pb-5 pt-1 space-y-3">
+                  {renderAnswer(f.a)}
                   {f.cta && <CTA type={f.cta} />}
                 </dd>
               </details>
