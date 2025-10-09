@@ -1,7 +1,6 @@
-// src/components/TestimonialsCarousel.jsx
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState, useLayoutEffect } from 'react'
 
-// Line-clamp sin plugin
+// Clamp sin plugin
 const clampStyle = (lines) => ({
   display: '-webkit-box',
   WebkitLineClamp: lines,
@@ -15,6 +14,7 @@ export default function TestimonialsCarousel({
   kicker = '',
   autoPlay = false,
   interval = 5000,
+  // líneas visibles antes del clamp
   linesSm = 6,
   linesMd = 6,
   linesLg = 6,
@@ -22,12 +22,13 @@ export default function TestimonialsCarousel({
   const scrollerRef = useRef(null)
   const cardRefs = useRef([])
   const [index, setIndex] = useState(0)
-  const [expanded, setExpanded] = useState({})
+  const [expanded, setExpanded] = useState({}) // { [i]: true|false }
 
+  // líneas por breakpoint
   const getClampLines = () => {
     if (typeof window === 'undefined') return linesSm
     if (window.matchMedia('(min-width:1024px)').matches) return linesLg
-    if (window.matchMedia('(min-width:768px)').matches)  return linesMd
+    if (window.matchMedia('(min-width:768px)').matches) return linesMd
     return linesSm
   }
   const [clampLines, setClampLines] = useState(getClampLines)
@@ -40,6 +41,7 @@ export default function TestimonialsCarousel({
     return () => { md.removeEventListener?.('change', on); lg.removeEventListener?.('change', on) }
   }, [])
 
+  // helpers carrusel
   const scrollToIndex = (i, behavior = 'smooth') => {
     const el = scrollerRef.current
     const card = cardRefs.current[i]
@@ -47,48 +49,64 @@ export default function TestimonialsCarousel({
     const left = card.offsetLeft - (el.clientWidth - card.clientWidth) / 2
     el.scrollTo({ left, behavior })
   }
-  const next = () => setIndex((i) => (i + 1) % items.length)
-  const prev = () => setIndex((i) => (i - 1 + items.length) % items.length)
+  const goTo = (i) => {
+    const t = (i + items.length) % items.length
+    setIndex(t)
+    scrollToIndex(t)
+  }
+  const next = () => goTo(index + 1)
+  const prev = () => goTo(index - 1)
 
-  useEffect(() => {
-    if (items.length <= 1) return
-    scrollToIndex(index, index === 0 ? 'auto' : 'smooth')
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, items.length])
-
-  useEffect(() => {
-    if (!autoPlay || items.length <= 1) return
-    const id = setInterval(() => setIndex((i) => (i + 1) % items.length), interval)
-    return () => clearInterval(id)
-  }, [autoPlay, interval, items.length])
-
-  // Mantiene dots en sync sin “pegones”
-  useEffect(() => {
-    const root = scrollerRef.current
-    if (!root) return
-    const obs = new IntersectionObserver(
-      (entries) => {
-        let bestI = index, bestRatio = 0
-        entries.forEach((e) => {
-          if (e.intersectionRatio > bestRatio) {
-            bestRatio = e.intersectionRatio
-            bestI = Number(e.target.dataset.idx || 0)
-          }
-        })
-        setIndex(bestI)
-      },
-      { root, threshold: [0.4, 0.6, 0.8] }
-    )
-    cardRefs.current.forEach((n) => n && obs.observe(n))
-    return () => obs.disconnect()
+  useLayoutEffect(() => {
+    if (!items.length) return
+    scrollToIndex(0, 'auto')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items.length])
 
+  // autoplay
+  useEffect(() => {
+    if (!autoPlay || items.length <= 1) return
+    const id = setInterval(() => goTo(index + 1), interval)
+    return () => clearInterval(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlay, interval, items.length, index])
+
+  // sync por scroll manual (evita “pegones”)
+  useEffect(() => {
+    const root = scrollerRef.current
+    if (!root) return
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const center = root.scrollLeft + root.clientWidth / 2
+        let best = 0, bestDist = Infinity
+        cardRefs.current.forEach((node, i) => {
+          if (!node) return
+          const mid = node.offsetLeft + node.clientWidth / 2
+          const d = Math.abs(center - mid)
+          if (d < bestDist) { bestDist = d; best = i }
+        })
+        setIndex(best)
+      })
+    }
+    root.addEventListener('scroll', onScroll, { passive: true })
+    return () => { cancelAnimationFrame(raf); root.removeEventListener('scroll', onScroll) }
+  }, [])
+
+  // ---- Card ----
   const Card = ({ t, i }) => {
     const imgSrc = t.image || t.photo || t.avatar
     const alt = t.alt || t.name || 'Testimonial'
     const objPos = t.objectPosition || 'center'
     const isOpen = !!expanded[i]
+
+    // alturas del “mini-scroll” cuando está abierto:
+    // - móvil: auto (que crezca) hasta 16rem y luego scrollea
+    // - md+: card fija (360px) → reservamos ~88–100px para footer/paddings y
+    //   el quote usa scroll interno
+    const openScrollHeights =
+      'max-h-64 sm:max-h-72 md:max-h-[250px] lg:max-h-[260px] xl:max-h-[270px] overflow-auto pr-1.5'
 
     return (
       <article
@@ -97,7 +115,7 @@ export default function TestimonialsCarousel({
         className="snap-center shrink-0 basis-[90%] sm:basis-[86%] md:basis-[72%] lg:basis-[60%] xl:basis-[52%] 2xl:basis-[48%]"
       >
         <div className="grid grid-rows-[auto_1fr] md:grid-rows-none md:grid-cols-2 rounded-2xl overflow-hidden neon-border glo-hover md:h-[360px]">
-          {/* Imagen como background */}
+          {/* Imagen como background (evita reflow) */}
           <div
             role="img"
             aria-label={alt}
@@ -110,9 +128,15 @@ export default function TestimonialsCarousel({
             }}
           />
 
-          {/* Texto */}
-          <div className="glass bg-black/30 backdrop-blur p-4 sm:p-5 md:p-6 min-w-0 flex flex-col">
-            <div className={`relative flex-1 min-h-0 ${isOpen ? 'overflow-auto pr-2' : 'overflow-hidden pb-16'}`}>
+          {/* Columna texto en grid: [quote | footer] */}
+          <div className="glass bg-black/30 backdrop-blur p-4 sm:p-5 md:p-6 min-w-0 grid grid-rows-[1fr_auto]">
+            {/* QUOTE */}
+            <div
+              className={`relative min-h-0 ${
+                isOpen ? openScrollHeights : 'overflow-hidden'
+              }`}
+              style={isOpen ? { scrollbarGutter: 'stable' } : undefined}
+            >
               <blockquote
                 className="m-0 leading-relaxed text-[15px] sm:text-base md:text-lg text-gray-100"
                 style={isOpen ? undefined : clampStyle(clampLines)}
@@ -132,7 +156,7 @@ export default function TestimonialsCarousel({
               )}
             </div>
 
-            {/* Footer (nombre/rol) + botón en su PROPIA fila, alineado a la derecha */}
+            {/* FOOTER + botón (propia fila) */}
             <div className="mt-4">
               <div className="min-w-0">
                 <div className="font-semibold leading-tight truncate">{t.name}</div>
@@ -171,7 +195,7 @@ export default function TestimonialsCarousel({
         <div className="relative mt-10" role="region" aria-roledescription="carousel">
           <div
             ref={scrollerRef}
-            className="flex gap-4 sm:gap-5 px-1 py-2 overflow-x-auto overflow-y-hidden snap-x snap-proximity scroll-smooth overscroll-contain"
+            className="flex gap-4 sm:gap-5 px-1 py-2 overflow-x-auto overflow-y-hidden snap-x snap-mandatory scroll-smooth overscroll-x-contain [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
             role="listbox"
             aria-label="Client testimonials"
             tabIndex={0}
@@ -191,7 +215,7 @@ export default function TestimonialsCarousel({
               <button
                 type="button"
                 aria-label="Previous testimonial"
-                onClick={() => { prev(); scrollToIndex((index - 1 + items.length) % items.length) }}
+                onClick={prev}
                 className="hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 items-center justify-center h-10 w-10 rounded-lg neon-border bg-white/5 backdrop-blur glo-hover"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -201,7 +225,7 @@ export default function TestimonialsCarousel({
               <button
                 type="button"
                 aria-label="Next testimonial"
-                onClick={() => { next(); scrollToIndex((index + 1) % items.length) }}
+                onClick={next}
                 className="hidden sm:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 items-center justify-center h-10 w-10 rounded-lg neon-border bg-white/5 backdrop-blur glo-hover"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -211,11 +235,12 @@ export default function TestimonialsCarousel({
             </>
           )}
 
+          {/* dots */}
           <div className="mt-6 flex justify-center gap-2">
             {items.map((_, i) => (
               <button
                 key={i}
-                onClick={() => scrollToIndex(i)}
+                onClick={() => goTo(i)}
                 aria-label={`Go to testimonial ${i + 1}`}
                 className={[
                   'h-2.5 w-2.5 rounded-full transition-all',
