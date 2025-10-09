@@ -1,4 +1,3 @@
-// src/components/OurWork.jsx
 import { Link } from 'react-router-dom'
 import NeonHeading from './NeonHeading'
 
@@ -11,6 +10,9 @@ export default function OurWork({
 }) {
   const isInternal = (href = '') => href.startsWith('/')
 
+  // Orden de colores por índice (0..): rojo, azul, verde, rosa, cian, morado, etc.
+  const palette = ['red', 'blue', 'green', 'pink', 'cyan', 'purple']
+
   return (
     <section className="border-b border-white/5" aria-labelledby="our-work-heading">
       <div className="max-w-7xl mx-auto px-4 py-20">
@@ -19,8 +21,9 @@ export default function OurWork({
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map(({ src, alt, title, blurb, href }, i) => {
             const key = `${src}-${i}`
+            const color = palette[i % palette.length] // elige color por índice
             const Card = (
-              <div className="group block glass rounded-2xl overflow-hidden glo-hover card">
+              <div className={`group block glass rounded-2xl overflow-hidden card glo-hover-${color}`}>
                 <img
                   src={src}
                   alt={alt || title || 'Case study'}
@@ -54,14 +57,14 @@ export default function OurWork({
             {ctaHref.startsWith('/') ? (
               <Link
                 to={ctaHref}
-                className="underline underline-offset-4 text-gray-300 hover:text-white glo-hover px-2 py-1 rounded"
+                className="underline underline-offset-4 text-gray-300 hover:text-white glo-hover-cyan px-2 py-1 rounded"
               >
                 {ctaLabel}
               </Link>
             ) : (
               <a
                 href={ctaHref}
-                className="underline underline-offset-4 text-gray-300 hover:text-white glo-hover px-2 py-1 rounded"
+                className="underline underline-offset-4 text-gray-300 hover:text-white glo-hover-cyan px-2 py-1 rounded"
                 target="_blank"
                 rel="noreferrer"
               >

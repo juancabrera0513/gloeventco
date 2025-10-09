@@ -63,7 +63,7 @@ export default function Home() {
               <p className="mt-3 text-2xl md:text-3xl text-gray-200">
                 <span className="neon-text-pink">Silent Disco</span>
                 {' '}&amp;{' '}
-                <span className="neon-text-cyan">Selfie Station</span>
+                <span className="neon-text-mint">Selfie Station</span>
               </p>
 
               <p className="mt-5 text-gray-400 max-w-xl">
@@ -172,25 +172,29 @@ export default function Home() {
 
         {/* FINAL CTA */}
         <section className="py-16">
-          <div className="max-w-7xl mx-auto px-4 text-center">
-            <div
-              className="rounded-2xl px-6 py-10 text-black
-                         bg-gradient-to-br from-[var(--color-neon-cyan)] to-[var(--color-neon-mint)]
-                         shadow-[var(--shadow-glow)] glo-hover"
-            >
-              <h3 className="font-display text-2xl md:text-3xl">Ready to make your event glo?</h3>
-              <p className="mt-2">Check availability or request a quote in minutes.</p>
-              <div className="mt-6 flex gap-3 justify-center">
-                <GlowButton href={BOOK_SELFIE} external appearance="glass">
-                  Selfie Station
-                </GlowButton>
-                <GlowButton href={BOOK_SILENT} external variant="pink">
-                  Silent Disco
-                </GlowButton>
-              </div>
-            </div>
-          </div>
-        </section>
+  <div className="max-w-7xl mx-auto px-4 text-center">
+    <div
+      className="
+        rounded-2xl px-6 py-10 text-white
+        bg-gradient-to-br from-[#1a0b2b] via-[#0d1022] to-[#071a2a]
+        shadow-[0_0_36px_rgba(0,229,255,.35)] glo-hover
+      "
+    >
+      <h3 className="font-display text-2xl md:text-3xl">Ready to make your event glo?</h3>
+      <p className="mt-2 text-gray-300">Check availability or request a quote in minutes.</p>
+      <div className="mt-6 flex gap-3 justify-center">
+        <GlowButton href={BOOK_SELFIE} external variant="green" appearance="solid">
+          Selfie Station
+        </GlowButton>
+        <GlowButton href={BOOK_SILENT} external variant="pink" appearance="solid">
+          Silent Disco
+        </GlowButton>
+      </div>
+    </div>
+  </div>
+</section>
+
+
       </main>
     </>
   )

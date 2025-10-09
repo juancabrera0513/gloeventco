@@ -22,17 +22,12 @@ const LOGOS = [
     alt: 'Lutheran High School South',
     mono: true,
   },
-  {
-    src: 'data:image/png;base64,PASTE_YOUR_BASE64_HERE',
-    alt: 'Pearl by David’s logo',
-    mono: true,
-  },
 ]
 
 export default function TrustedBy({
   title = 'Trusted by',
-  speed = 40,                 // px/seg
-  boxClass = 'h-14 w-44 md:h-16 md:w-52', // tamaño visual uniforme
+  speed = 40,                                   // px/seg
+  boxClass = 'h-14 w-44 md:h-16 md:w-52',       // tamaño visual uniforme
   gapClass = 'gap-10 md:gap-12',
   auto = true,
 }) {
@@ -41,9 +36,7 @@ export default function TrustedBy({
   const pauseRef = useRef(false)
   const rafRef = useRef(0)
 
-  // loop infinito (A + A)
-  const logos = LOGOS
-  const loopLogos = useMemo(() => logos.concat(logos), [logos])
+  const loopLogos = useMemo(() => LOGOS.concat(LOGOS), [])
 
   useEffect(() => {
     if (!auto) return
@@ -64,7 +57,7 @@ export default function TrustedBy({
     }
     rafRef.current = requestAnimationFrame(step)
     return () => cancelAnimationFrame(rafRef.current)
-  }, [auto, speed, logos.length])
+  }, [auto, speed])
 
   return (
     <section className="border-b border-white/5">
@@ -82,7 +75,7 @@ export default function TrustedBy({
           onTouchEnd={() => (pauseRef.current = false)}
           onTouchCancel={() => (pauseRef.current = false)}
         >
-          {/* fade lateral sin “cuadrado” */}
+          {/* fade lateral sin fondo */}
           <div className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]" />
 
           <ul
@@ -92,7 +85,7 @@ export default function TrustedBy({
           >
             {loopLogos.map((logo, i) => (
               <li key={`${logo.alt}-${i}`} className="shrink-0">
-                <div className={`glass rounded-xl ${boxClass} flex items-center justify-center px-3`}>
+                <div className={`${boxClass} flex items-center justify-center px-3`}>
                   <img
                     src={logo.src}
                     alt={logo.alt}
@@ -100,9 +93,16 @@ export default function TrustedBy({
                     decoding="async"
                     draggable={false}
                     className={[
-                      'max-h-full max-w-full object-contain transition-transform duration-200 hover:scale-[1.03]',
-                      logo.mono ? 'grayscale opacity-80 hover:opacity-100' : 'opacity-90 hover:opacity-100',
-                      'glo-hover-soft',
+                      // tamaño y ajuste
+                      'max-h-full max-w-full object-contain',
+                      // transición y “pop”
+                      'transition duration-200 ease-out hover:scale-[1.04]',
+                      // estado base: gris/ligero
+                      'opacity-80',
+                      logo.mono ? 'grayscale' : '',
+                      // hover: colores originales + glow suave
+                      'hover:opacity-100 hover:grayscale-0',
+                      'hover:[filter:drop-shadow(0_0_12px_rgba(0,229,255,.6))]',
                     ].join(' ')}
                   />
                 </div>
