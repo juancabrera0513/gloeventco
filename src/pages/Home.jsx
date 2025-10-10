@@ -7,12 +7,43 @@ import TestimonialsCarousel from '../components/TestimonialsCarousel'
 import { BOOK_SELFIE, BOOK_SILENT, OUR_WORK, TESTIMONIALS } from '../lib/constants'
 
 export default function Home() {
+  // JSON-LD “Service” para Photo Booth / Selfie Station (SEO)
+  const photoBoothServiceLD = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: 'Photo Booth Rental',
+    alternateName: ['Selfie Station', 'Photo Booth'],
+    provider: {
+      '@type': 'LocalBusiness',
+      name: 'Glo Event Co',
+      telephone: '314-282-7888',
+      email: 'info@gloeventco.com',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '11123 South Towne Sq. Suite B',
+        addressLocality: 'St. Louis',
+        addressRegion: 'MO',
+        postalCode: '63123',
+        addressCountry: 'US',
+      },
+      url: 'https://www.gloeventco.com',
+    },
+    areaServed: { '@type': 'Place', name: 'St. Louis, MO' },
+    keywords: [
+      'photo booth',
+      'selfie station',
+      'photo booth rental St. Louis',
+      'event photo booth',
+      'photo booth St. Louis',
+    ],
+  }
+
   return (
     <>
       <title>Home | Glo Event Co</title>
       <meta
         name="description"
-        content="Silent Disco & Selfie Station rentals in St. Louis & nearby areas."
+        content="Silent Disco & Photo Booth (Selfie Station) rentals in St. Louis & nearby areas."
       />
       <link rel="canonical" href="https://www.gloeventco.com" />
 
@@ -40,6 +71,12 @@ export default function Home() {
         }}
       />
 
+      {/* JSON-LD Service (Photo Booth / Selfie Station) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(photoBoothServiceLD) }}
+      />
+
       <main className="flex-1 glo-scope">
         {/* HERO */}
         <section className="relative border-b border-white/5 overflow-hidden">
@@ -51,27 +88,29 @@ export default function Home() {
               </p>
 
               <NeonSign
-  as="h1"
-  color="cyan"
-  flicker="slow"
-  className="
-    mt-3 leading-none
-    whitespace-nowrap        /* SIEMPRE en una línea en mobile */
-    text-[clamp(1.9rem,9vw,2.6rem)]  /* escala para caber en 320–430px */
-    sm:text-[clamp(2.2rem,8.2vw,3rem)]
-    md:text-6xl              /* en desktop vuelve grande */
-  "
->
-  Glo Event Co
-</NeonSign>
+                as="h1"
+                color="cyan"
+                flicker="slow"
+                className="
+                  mt-3 leading-none
+                  whitespace-nowrap
+                  text-[clamp(1.9rem,9vw,2.6rem)]
+                  sm:text-[clamp(2.2rem,8.2vw,3rem)]
+                  md:text-6xl
+                "
+              >
+                Glo Event Co
+              </NeonSign>
 
-
-              {/* Subtítulo (neones rosa + verde menta) */}
+              {/* Subtítulo (incluye Photo Booth para SEO + mantiene Selfie Station) */}
               <p className="mt-3 text-xl sm:text-2xl md:text-3xl text-gray-200">
-                <span className="neon-text-pink">Silent Disco</span>
-                {' '}&amp;{' '}
-                <span className="neon-text-mint">Selfie Station</span>
+                <span className="neon-text-pink">Silent Disco</span>{' '}&amp;{' '}
+                <span className="neon-text-mint">Photo Booth</span>{' '}
+                <span className="text-gray-400">(Selfie Station)</span>
               </p>
+
+              {/* línea oculta para SEO extra sin afectar UI */}
+              <p className="sr-only">Photo Booth rentals in St. Louis by Glo Event Co.</p>
 
               <p className="mt-5 text-gray-400 max-w-xl">
                 Modern experiences for weddings, corporate events, and private parties.
@@ -80,7 +119,7 @@ export default function Home() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <GlowButton href={BOOK_SELFIE} external appearance="glass">
-                  Book Selfie Station
+                  Book Photo Booth
                 </GlowButton>
                 <GlowButton href={BOOK_SILENT} external variant="pink">
                   Book Silent Disco
@@ -139,13 +178,13 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Selfie Station */}
+        {/* Selfie Station / Photo Booth */}
         <section className="border-b border-white/5">
           <div className="max-w-7xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-10 items-center">
             <div className="order-2 md:order-1 relative rounded-2xl glass glo-hover">
               <img
                 src="/images/photo-booth.png"
-                alt="Selfie Station — modern photo booth"
+                alt="Photo Booth / Selfie Station — modern photo booth"
                 className="w-full h-[300px] sm:h-[340px] md:h-[380px] object-cover"
                 loading="lazy"
               />
@@ -154,7 +193,8 @@ export default function Home() {
 
             <div className="order-1 md:order-2">
               <h2 className="font-display text-4xl md:text-5xl">
-                Modern <span className="neon-text-cyan">Selfie Station</span>
+                Modern <span className="neon-text-cyan">Photo Booth</span>{' '}
+                <span className="text-gray-300 text-2xl align-middle">(Selfie Station)</span>
               </h2>
               <p className="mt-4 text-gray-400">
                 Photos, GIFs, and boomerangs with brand overlays. Share via text/email and a minimal footprint.
@@ -190,10 +230,10 @@ export default function Home() {
               <p className="mt-2 text-gray-100">Check availability or request a quote in minutes.</p>
               <div className="mt-6 flex gap-3 justify-center">
                 <GlowButton href={BOOK_SELFIE} external variant="green" appearance="solid">
-                  Selfie Station
+                  Book Photo Booth
                 </GlowButton>
                 <GlowButton href={BOOK_SILENT} external variant="pink" appearance="solid">
-                  Silent Disco
+                  Book Silent Disco
                 </GlowButton>
               </div>
             </div>

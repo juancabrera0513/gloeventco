@@ -65,6 +65,10 @@ is due 7 days prior to your event. We accept all major credit cards and PayPal.`
     cta: 'reserve',
   },
   {
+    q: 'Do you offer a Photo Booth?',
+    a: 'Yes. Our Photo Booth (Selfie Station) offers photos, GIFs, and boomerangs with branded overlays and instant sharing.'
+  },  
+  {
     q: 'Will you provide staff for my event?',
     a: `Headphone Rentals: to keep costs down, we do not provide staff for rentals. A team member will show you how to
 operate the equipment beforehand, but staff will not remain on-site during your party.
