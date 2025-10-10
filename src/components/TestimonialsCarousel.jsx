@@ -1,3 +1,4 @@
+// src/components/TestimonialsCarousel.jsx
 import React, { useEffect, useRef, useState, useLayoutEffect } from 'react'
 
 // Clamp sin plugin
@@ -14,7 +15,6 @@ export default function TestimonialsCarousel({
   kicker = '',
   autoPlay = false,
   interval = 5000,
-  // líneas visibles antes del clamp
   linesSm = 6,
   linesMd = 6,
   linesLg = 6,
@@ -71,7 +71,7 @@ export default function TestimonialsCarousel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoPlay, interval, items.length, index])
 
-  // sync por scroll manual (evita “pegones”)
+  // sync por scroll manual
   useEffect(() => {
     const root = scrollerRef.current
     if (!root) return
@@ -101,21 +101,24 @@ export default function TestimonialsCarousel({
     const objPos = t.objectPosition || 'center'
     const isOpen = !!expanded[i]
 
-    // alturas del “mini-scroll” cuando está abierto:
-    // - móvil: auto (que crezca) hasta 16rem y luego scrollea
-    // - md+: card fija (360px) → reservamos ~88–100px para footer/paddings y
-    //   el quote usa scroll interno
     const openScrollHeights =
       'max-h-64 sm:max-h-72 md:max-h-[250px] lg:max-h-[260px] xl:max-h-[270px] overflow-auto pr-1.5'
 
     return (
       <article
         ref={(n) => (cardRefs.current[i] = n)}
+        id={`testimonial-slide-${i}`}
         data-idx={i}
+        role="listitem"
+        aria-roledescription="slide"
+        aria-label={`${t.name || 'Testimonial'} (${i + 1} of ${items.length})`}
+        aria-posinset={i + 1}
+        aria-setsize={items.length}
+        tabIndex={i === index ? 0 : -1}
         className="snap-center shrink-0 basis-[90%] sm:basis-[86%] md:basis-[72%] lg:basis-[60%] xl:basis-[52%] 2xl:basis-[48%]"
       >
         <div className="grid grid-rows-[auto_1fr] md:grid-rows-none md:grid-cols-2 rounded-2xl overflow-hidden neon-border glo-hover md:h-[360px]">
-          {/* Imagen como background (evita reflow) */}
+          {/* Imagen como background */}
           <div
             role="img"
             aria-label={alt}
@@ -128,14 +131,12 @@ export default function TestimonialsCarousel({
             }}
           />
 
-          {/* Columna texto en grid: [quote | footer] */}
+          {/* Columna texto */}
           <div className="glass bg-black/30 backdrop-blur p-4 sm:p-5 md:p-6 min-w-0 grid grid-rows-[1fr_auto]">
             {/* QUOTE */}
             <div
-              className={`relative min-h-0 ${
-                isOpen ? openScrollHeights : 'overflow-hidden'
-              }`}
-              style={isOpen ? { scrollbarGutter: 'stable' } : undefined}
+              className={`relative min-h-0 ${isOpen ? openScrollHeights : 'overflow-hidden'}`}
+              style={isOpen ? { scrollbarGutter: 'stable', WebkitOverflowScrolling: 'touch' } : undefined}
             >
               <blockquote
                 className="m-0 leading-relaxed text-[15px] sm:text-base md:text-lg text-gray-100"
@@ -156,7 +157,7 @@ export default function TestimonialsCarousel({
               )}
             </div>
 
-            {/* FOOTER + botón (propia fila) */}
+            {/* FOOTER + botón */}
             <div className="mt-4">
               <div className="min-w-0">
                 <div className="font-semibold leading-tight truncate">{t.name}</div>
@@ -172,6 +173,7 @@ export default function TestimonialsCarousel({
                 className="mt-3 block w-fit ml-auto text-xs sm:text-sm underline underline-offset-4 glo-hover-soft px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-cyan-400/60"
                 onClick={() => setExpanded((s) => ({ ...s, [i]: !s[i] }))}
                 aria-expanded={isOpen}
+                aria-controls={`testimonial-slide-${i}`}
               >
                 {isOpen ? 'Read less' : 'Read more'}
               </button>
@@ -192,12 +194,22 @@ export default function TestimonialsCarousel({
           </h2>
         </div>
 
-        <div className="relative mt-10" role="region" aria-roledescription="carousel">
+        {/* Status para lectores de pantalla */}
+        <p className="sr-only" aria-live="polite">
+          Slide {index + 1} of {items.length}
+        </p>
+
+        <div
+          className="relative mt-10"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Client testimonials"
+        >
           <div
+            id="testimonials-track"
             ref={scrollerRef}
+            role="list"
             className="flex gap-4 sm:gap-5 px-1 py-2 overflow-x-auto overflow-y-hidden snap-x snap-mandatory scroll-smooth overscroll-x-contain [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
-            role="listbox"
-            aria-label="Client testimonials"
             tabIndex={0}
             style={{ touchAction: 'pan-x' }}
             onKeyDown={(e) => {
@@ -210,6 +222,7 @@ export default function TestimonialsCarousel({
             ))}
           </div>
 
+          {/* Flechas (40×40 ya es OK para touch) */}
           {items.length > 1 && (
             <>
               <button
@@ -235,21 +248,30 @@ export default function TestimonialsCarousel({
             </>
           )}
 
-          {/* dots */}
-          <div className="mt-6 flex justify-center gap-2">
-            {items.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => goTo(i)}
-                aria-label={`Go to testimonial ${i + 1}`}
-                className={[
-                  'h-2.5 w-2.5 rounded-full transition-all',
-                  i === index
-                    ? 'bg-[var(--color-neon-cyan)] shadow-[var(--shadow-glow)]'
-                    : 'bg-white/20 hover:bg-white/40',
-                ].join(' ')}
-              />
-            ))}
+          {/* Dots — área táctil ≥44px con punto visual dentro */}
+          <div className="mt-6 flex justify-center gap-2" role="group" aria-label="Slides navigation">
+            {items.map((_, i) => {
+              const active = i === index
+              return (
+                <button
+                  key={i}
+                  onClick={() => goTo(i)}
+                  aria-label={`Go to slide ${i + 1}`}
+                  aria-current={active ? 'true' : undefined}
+                  className="relative p-3 sm:p-3.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={[
+                      'block h-2.5 w-2.5 rounded-full transition-all',
+                      active
+                        ? 'bg-[var(--color-neon-cyan)] shadow-[var(--shadow-glow)] scale-100'
+                        : 'bg-white/30 hover:bg-white/50 scale-90',
+                    ].join(' ')}
+                  />
+                </button>
+              )
+            })}
           </div>
         </div>
       </div>

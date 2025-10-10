@@ -1,5 +1,5 @@
 // src/components/TrustedBy.jsx
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 const LOGOS = [
   {
@@ -26,62 +26,63 @@ const LOGOS = [
 
 export default function TrustedBy({
   title = 'Trusted by',
-  speed = 40,                                   // px/seg
-  boxClass = 'h-14 w-44 md:h-16 md:w-52',       // tamaño visual uniforme
+  speed = 40,                                   // px/seg (se usa para calcular duración)
+  boxClass = 'h-14 w-44 md:h-16 md:w-52',       // tamaño uniforme
   gapClass = 'gap-10 md:gap-12',
-  auto = true,
 }) {
-  const viewportRef = useRef(null)
+  const wrapRef = useRef(null)
   const trackRef = useRef(null)
-  const pauseRef = useRef(false)
-  const rafRef = useRef(0)
+  const [paused, setPaused] = useState(false)
 
+  // Track duplicado para bucle infinito
   const loopLogos = useMemo(() => LOGOS.concat(LOGOS), [])
 
+  // Calcula duración = (ancho de medio track) / speed
   useEffect(() => {
-    if (!auto) return
-    const viewport = viewportRef.current
+    const wrap = wrapRef.current
     const track = trackRef.current
-    if (!viewport || !track) return
+    if (!wrap || !track) return
 
-    let last = performance.now()
-    const step = (ts) => {
-      const dt = (ts - last) / 1000
-      last = ts
-      if (!pauseRef.current) {
-        viewport.scrollLeft += speed * dt
-        const half = track.scrollWidth / 2
-        if (viewport.scrollLeft >= half) viewport.scrollLeft -= half
-      }
-      rafRef.current = requestAnimationFrame(step)
-    }
-    rafRef.current = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(rafRef.current)
-  }, [auto, speed])
+    // El track completo contiene 2x logos; la animación recorre el 50% (medio track)
+    const halfWidth = track.scrollWidth / 2
+    const duration = Math.max(halfWidth / Math.max(speed, 10), 20) // mínimo 20s
+    wrap.style.setProperty('--marquee-duration', `${duration}s`)
+  }, [speed, loopLogos.length])
 
   return (
     <section className="border-b border-white/5">
-      <div className="max-w-7xl mx-auto px-4 py-10">
-        <div className="text-center text-xs uppercase tracking-widest text-gray-500">
-          {title}
+      <div className="max-w-7xl mx-auto px-4 py-20">
+        {/* Título centrado con estilo neón */}
+        <div className="flex justify-center">
+          <h2 id="trusted-by-heading" className="neon-sign cyan text-3xl md:text-4xl lg:text-5xl">
+            {title}
+          </h2>
         </div>
 
+        {/* Carrusel */}
         <div
-          ref={viewportRef}
-          className="relative mt-6 overflow-hidden"
-          onMouseEnter={() => (pauseRef.current = true)}
-          onMouseLeave={() => (pauseRef.current = false)}
-          onTouchStart={() => (pauseRef.current = true)}
-          onTouchEnd={() => (pauseRef.current = false)}
-          onTouchCancel={() => (pauseRef.current = false)}
+          ref={wrapRef}
+          className="relative mt-10 overflow-hidden group"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onTouchStart={() => setPaused(true)}
+          onTouchEnd={() => setPaused(false)}
+          onTouchCancel={() => setPaused(false)}
+          aria-labelledby="trusted-by-heading"
+          role="region"
         >
-          {/* fade lateral sin fondo */}
+          {/* Fade lateral sin fondo */}
           <div className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]" />
 
+          {/* Track animado */}
           <ul
             ref={trackRef}
-            className={`flex ${gapClass} items-center w-max px-4 py-2`}
-            aria-label="Client logos"
+            className={[
+              'flex items-center w-max px-4 py-2',
+              gapClass,
+              'trustedby-marquee',
+              paused ? 'trustedby-paused' : '',
+            ].join(' ')}
           >
             {loopLogos.map((logo, i) => (
               <li key={`${logo.alt}-${i}`} className="shrink-0">
@@ -93,14 +94,10 @@ export default function TrustedBy({
                     decoding="async"
                     draggable={false}
                     className={[
-                      // tamaño y ajuste
                       'max-h-full max-w-full object-contain',
-                      // transición y “pop”
                       'transition duration-200 ease-out hover:scale-[1.04]',
-                      // estado base: gris/ligero
                       'opacity-80',
                       logo.mono ? 'grayscale' : '',
-                      // hover: colores originales + glow suave
                       'hover:opacity-100 hover:grayscale-0',
                       'hover:[filter:drop-shadow(0_0_12px_rgba(0,229,255,.6))]',
                     ].join(' ')}

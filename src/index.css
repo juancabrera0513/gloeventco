@@ -210,3 +210,23 @@ img, svg, video, canvas { display: block; max-width: 100%; }
 
 .glo-hover-purple { transition: box-shadow .25s ease, transform .25s ease; }
 .glo-hover-purple:hover { box-shadow: 0 0 56px rgba(138, 43, 226, .75); transform: translateY(-1px); }
+
+/* --- TrustedBy marquee --- */
+@keyframes trustedby-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }  /* se mueve el 50% porque duplicamos el track */
+}
+
+/* Clase base del track animado */
+.trustedby-marquee {
+  animation: trustedby-marquee var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+/* Pausa en hover/focus/active */
+.trustedby-paused { animation-play-state: paused; }
+
+/* Respeta accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .trustedby-marquee { animation: none !important; transform: none !important; }
+}
