@@ -1,42 +1,47 @@
 // src/pages/Home.jsx
-import GlowButton from '../components/GlowButton'
-import NeonSign from '../components/NeonSign'
-import TrustedBy from '../components/TrustedBy'
-import OurWork from '../components/OurWork'
-import TestimonialsCarousel from '../components/TestimonialsCarousel'
-import { BOOK_SELFIE, BOOK_SILENT, OUR_WORK, TESTIMONIALS } from '../lib/constants'
+import GlowButton from "../components/GlowButton";
+import NeonSign from "../components/NeonSign";
+import TrustedBy from "../components/TrustedBy";
+import OurWork from "../components/OurWork";
+import TestimonialsCarousel from "../components/TestimonialsCarousel";
+import {
+  BOOK_SELFIE,
+  BOOK_SILENT,
+  OUR_WORK,
+  TESTIMONIALS,
+} from "../lib/constants";
 
 export default function Home() {
   // JSON-LD “Service” para Photo Booth / Selfie Station (SEO)
   const photoBoothServiceLD = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    serviceType: 'Photo Booth Rental',
-    alternateName: ['Selfie Station', 'Photo Booth'],
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Photo Booth Rental",
+    alternateName: ["Selfie Station", "Photo Booth"],
     provider: {
-      '@type': 'LocalBusiness',
-      name: 'Glo Event Co',
-      telephone: '314-282-7888',
-      email: 'info@gloeventco.com',
+      "@type": "LocalBusiness",
+      name: "Glo Event Co",
+      telephone: "314-282-7888",
+      email: "info@gloeventco.com",
       address: {
-        '@type': 'PostalAddress',
-        streetAddress: '11123 South Towne Sq. Suite B',
-        addressLocality: 'St. Louis',
-        addressRegion: 'MO',
-        postalCode: '63123',
-        addressCountry: 'US',
+        "@type": "PostalAddress",
+        streetAddress: "11123 South Towne Sq. Suite B",
+        addressLocality: "St. Louis",
+        addressRegion: "MO",
+        postalCode: "63123",
+        addressCountry: "US",
       },
-      url: 'https://www.gloeventco.com',
+      url: "https://www.gloeventco.com",
     },
-    areaServed: { '@type': 'Place', name: 'St. Louis, MO' },
+    areaServed: { "@type": "Place", name: "St. Louis, MO" },
     keywords: [
-      'photo booth',
-      'selfie station',
-      'photo booth rental St. Louis',
-      'event photo booth',
-      'photo booth St. Louis',
+      "photo booth",
+      "selfie station",
+      "photo booth rental St. Louis",
+      "event photo booth",
+      "photo booth St. Louis",
     ],
-  }
+  };
 
   return (
     <>
@@ -52,21 +57,21 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'LocalBusiness',
-            name: 'Glo Event Co',
-            telephone: '314-282-7888',
-            email: 'info@gloeventco.com',
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            name: "Glo Event Co",
+            telephone: "314-282-7888",
+            email: "info@gloeventco.com",
             address: {
-              '@type': 'PostalAddress',
-              streetAddress: '11123 South Towne Sq. Suite B',
-              addressLocality: 'St. Louis',
-              addressRegion: 'MO',
-              postalCode: '63123',
-              addressCountry: 'US',
+              "@type": "PostalAddress",
+              streetAddress: "11123 South Towne Sq. Suite B",
+              addressLocality: "St. Louis",
+              addressRegion: "MO",
+              postalCode: "63123",
+              addressCountry: "US",
             },
-            url: 'https://www.gloeventco.com',
-            sameAs: ['https://glo-event-co.checkcherry.com'],
+            url: "https://www.gloeventco.com",
+            sameAs: ["https://glo-event-co.checkcherry.com"],
           }),
         }}
       />
@@ -74,7 +79,9 @@ export default function Home() {
       {/* JSON-LD Service (Photo Booth / Selfie Station) */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(photoBoothServiceLD) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(photoBoothServiceLD),
+        }}
       />
 
       <main className="flex-1 glo-scope">
@@ -104,17 +111,19 @@ export default function Home() {
 
               {/* Subtítulo (incluye Photo Booth para SEO + mantiene Selfie Station) */}
               <p className="mt-3 text-xl sm:text-2xl md:text-3xl text-gray-200">
-                <span className="neon-text-pink">Silent Disco</span>{' '}&amp;{' '}
-                <span className="neon-text-mint">Photo Booth</span>{' '}
-                <span className="text-gray-400">(Selfie Station)</span>
+                <span className="neon-text-pink">Silent Disco</span> &amp;{" "}
+                <span className="neon-text-mint">Photo Booth</span>{" "}
               </p>
 
               {/* línea oculta para SEO extra sin afectar UI */}
-              <p className="sr-only">Photo Booth rentals in St. Louis by Glo Event Co.</p>
+              <p className="sr-only">
+                Photo Booth rentals in St. Louis by Glo Event Co.
+              </p>
 
               <p className="mt-5 text-gray-400 max-w-xl">
-                Modern experiences for weddings, corporate events, and private parties.
-                Clean setups, branded overlays, and a vibe that elevates your event.
+                Modern experiences for weddings, corporate events, and private
+                parties. Clean setups, branded overlays, and a vibe that
+                elevates your event.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -151,13 +160,20 @@ export default function Home() {
                 Silent Disco <span className="neon-text-cyan">Rentals</span>
               </h2>
               <p className="mt-4 text-gray-400">
-                Up to <strong>3 channels</strong>, LED headsets, and a clean setup that looks great at any venue.
-                Perfect for weddings, corporate events, and festivals.
+                Up to <strong>3 channels</strong>, LED headsets, and a clean
+                setup that looks great at any venue. Perfect for weddings,
+                corporate events, and festivals.
               </p>
               <ul className="mt-5 grid gap-2 text-gray-300">
-                <li className="glass rounded-xl px-4 py-2 glo-hover">High-quality wireless headsets</li>
-                <li className="glass rounded-xl px-4 py-2 glo-hover">Multi-channel (LED color per channel)</li>
-                <li className="glass rounded-xl px-4 py-2 glo-hover">Discreet equipment, strong signal</li>
+                <li className="glass rounded-xl px-4 py-2 glo-hover">
+                  High-quality wireless headsets
+                </li>
+                <li className="glass rounded-xl px-4 py-2 glo-hover">
+                  Multi-channel (LED color per channel)
+                </li>
+                <li className="glass rounded-xl px-4 py-2 glo-hover">
+                  Discreet equipment, strong signal
+                </li>
               </ul>
               <div className="mt-6">
                 <GlowButton href={BOOK_SILENT} external variant="pink">
@@ -193,16 +209,23 @@ export default function Home() {
 
             <div className="order-1 md:order-2">
               <h2 className="font-display text-4xl md:text-5xl">
-                Modern <span className="neon-text-cyan">Photo Booth</span>{' '}
-                <span className="text-gray-300 text-2xl align-middle">(Selfie Station)</span>
+                Modern <span className="neon-text-cyan">Photo Booth</span>{" "}
+
               </h2>
               <p className="mt-4 text-gray-400">
-                Photos, GIFs, and boomerangs with brand overlays. Share via text/email and a minimal footprint.
+                Photos, GIFs, and boomerangs with brand overlays. Share via
+                text/email and a minimal footprint.
               </p>
               <ul className="mt-5 grid gap-2 text-gray-300">
-                <li className="glass rounded-xl px-4 py-2 glo-hover">Custom overlays</li>
-                <li className="glass rounded-xl px-4 py-2 glo-hover">Online gallery</li>
-                <li className="glass rounded-xl px-4 py-2 glo-hover">Friendly staff and fast setup</li>
+                <li className="glass rounded-xl px-4 py-2 glo-hover">
+                  Custom overlays
+                </li>
+                <li className="glass rounded-xl px-4 py-2 glo-hover">
+                  Online gallery
+                </li>
+                <li className="glass rounded-xl px-4 py-2 glo-hover">
+                  Friendly staff and fast setup
+                </li>
               </ul>
               <div className="mt-6">
                 <GlowButton href={BOOK_SELFIE} external>
@@ -226,13 +249,27 @@ export default function Home() {
                 shadow-[0_0_36px_rgba(0,229,255,.35)] glo-hover
               "
             >
-              <h3 className="font-display text-2xl md:text-3xl">Ready to make your event glo?</h3>
-              <p className="mt-2 text-gray-100">Check availability or request a quote in minutes.</p>
+              <h3 className="font-display text-2xl md:text-3xl">
+                Ready to make your event glo?
+              </h3>
+              <p className="mt-2 text-gray-100">
+                Check availability or request a quote in minutes.
+              </p>
               <div className="mt-6 flex gap-3 justify-center">
-                <GlowButton href={BOOK_SELFIE} external variant="green" appearance="solid">
+                <GlowButton
+                  href={BOOK_SELFIE}
+                  external
+                  variant="green"
+                  appearance="solid"
+                >
                   Book Photo Booth
                 </GlowButton>
-                <GlowButton href={BOOK_SILENT} external variant="pink" appearance="solid">
+                <GlowButton
+                  href={BOOK_SILENT}
+                  external
+                  variant="pink"
+                  appearance="solid"
+                >
                   Book Silent Disco
                 </GlowButton>
               </div>
@@ -241,5 +278,5 @@ export default function Home() {
         </section>
       </main>
     </>
-  )
+  );
 }
